@@ -1,3 +1,14 @@
+# Lending protocol simulation in Rust
+
+An offchain simulation of a crypto lending protocol, driven by real market prices. Users open an account, deposit collateral (ETH, BTC, SOL or USD), borrow up to 80% of its value, and repay. No real funds are involved.
+
+- **Prices**: concurrent tasks poll Coinbase, Binance and CoinGecko and store the quotes in PostgreSQL. The protocol uses the median across venues, to limit the effect of a single bad price.
+- **Liquidations**: every 5 seconds, a keeper scans the accounts. When a debt exceeds the borrowing power, it cancels the debt and seizes the collateral.
+- **Interfaces**: an HTTP API built with Axum, and a Next.js web app to follow a position live.
+
+Accounts live in memory: they are lost when the Rust application restarts.
+
+
 # How to start the program
 
 ## Start the database
